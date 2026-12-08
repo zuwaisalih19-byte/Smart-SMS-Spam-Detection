@@ -16,9 +16,17 @@ st.set_page_config(
 # LOAD MODEL AND VECTORIZER
 # --------------------------------
 
-MODEL_PATH = "model/spam_model.pkl"
-VECTORIZER_PATH = "model/tfidf_vectorizer.pkl"
+MODEL_PATH = (
+    "model/spam_model.pkl"
+    if os.path.exists("model/spam_model.pkl")
+    else "spam_model.pkl"
+)
 
+VECTORIZER_PATH = (
+    "model/tfidf_vectorizer.pkl"
+    if os.path.exists("model/tfidf_vectorizer.pkl")
+    else "tfidf_vectorizer.pkl"
+)
 model = joblib.load(MODEL_PATH)
 vectorizer = joblib.load(VECTORIZER_PATH)
 
